@@ -21,7 +21,18 @@ header{text-align:center}h1{font-size:clamp(24px,6vw,31px);font-weight:400;lette
 .tag{margin-top:8px;font:10px ui-monospace,monospace;letter-spacing:3px;color:#c58ba1}
 .visual{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(94vw,560px);height:min(62dvh,560px);display:grid;place-items:center}
 .glow{position:absolute;width:75%;height:65%;border-radius:50%;background:#c5003c;filter:blur(70px);opacity:.2;animation:pulse 3s ease-in-out infinite}
-#picture{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:grayscale(1) contrast(1.2);opacity:.94;animation:float 4s ease-in-out infinite, heartbeat 2.4s ease-in-out infinite;mix-blend-mode:screen}
+#picture {
+position: relative;
+width: 140px;
+height: auto;
+max-width: 140px;
+object-fit: contain;
+display: block;
+filter: grayscale(1) contrast(1.2);
+opacity: .94;
+animation: float 4s ease-in-out infinite, heartbeat 2.4s ease-in-out infinite;
+mix-blend-mode: screen;
+}
 .scan{position:absolute;inset:5%;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 4px,#ff416a16 5px 6px);mix-blend-mode:screen}
 @keyframes pulse{50%{opacity:.34;transform:scale(1.14)}}@keyframes float{50%{translate:0 -7px}}@keyframes heartbeat{0%,100%{scale:1}8%{scale:1.025}16%{scale:1}24%{scale:1.015}32%{scale:1}}
 .caption{position:absolute;top:calc(46% + min(31dvh,280px));font:9px ui-monospace,monospace;letter-spacing:2px;color:#b87991}
