@@ -32,10 +32,13 @@ min-height:520px;
 padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 15px);
 display:flex;
 flex-direction:column;
+width:100%;text-align:center;
 align-items:center
 }
 
-header{text-align:center}
+header{text-align:center
+  width:100%;text-align:center;
+      }
 
 h1{
 font-size:clamp(24px,6vw,31px);
@@ -74,11 +77,14 @@ color:#b87991
 
 .terminal{
 margin-top:auto;
+margin-left:auto;
+margin-right:auto;
 width:min(100%,560px);
 border:1px solid #612039;
 border-radius:12px;
 background:linear-gradient(145deg,#170b13ed,#09070bee);
 box-shadow:0 0 25px #9d123a30,inset 0 1px #ffffff12;
+
 padding:10px 12px
 }
 
