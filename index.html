@@ -23,14 +23,15 @@ header{text-align:center}h1{font-size:clamp(24px,6vw,31px);font-weight:400;lette
 .glow{position:absolute;width:75%;height:65%;border-radius:50%;background:#c5003c;filter:blur(70px);opacity:.2;animation:pulse 3s ease-in-out infinite}
 #picture {
 position: relative;
-width: 140px;
-height: auto;
-max-width: 140px;
+width: 140px !important;
+height: auto !important;
+max-width: 140px !important;
 object-fit: contain;
 display: block;
 filter: grayscale(1) contrast(1.2);
 opacity: .94;
-animation: float 4s ease-in-out infinite, heartbeat 2.4s ease-in-out infinite;
+animation: float 4s ease-in-out infinite,
+heartbeat 2.4s ease-in-out infinite;
 mix-blend-mode: screen;
 }
 .scan{position:absolute;inset:5%;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 4px,#ff416a16 5px 6px);mix-blend-mode:screen}
