@@ -375,7 +375,12 @@ catsCtx.shadowBlur = 0;
 catsImage.onload = setupCats;
 
 catsImage.onerror = () => {
-console.log("Не удалось загрузить cats.png");
+alert("Картинка cats.png не загрузилась!");
+};
+
+catsImage.onload = () => {
+alert("Картинка загрузилась!");
+setupCats();
 };
 
 window.addEventListener("resize", setupCats);
