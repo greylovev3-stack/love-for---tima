@@ -292,8 +292,8 @@ catsWidth / sampleSize,
 catsHeight / sampleSize
 ) * 0.9;
 
-for (let y = 0; y < sampleSize; y += 2) {
-for (let x = 0; x < sampleSize; x += 2) {
+for (let y = 0; y < sampleSize; y += 1) {
+for (let x = 0; x < sampleSize; x += 1) {
 const i = (y * sampleSize + x) * 4;
 const alpha = pixels[i + 3];
 
@@ -301,7 +301,7 @@ if (alpha > 40) {
 catsParticles.push({
 x: catsWidth / 2 + (x - sampleSize / 2) * fit,
 y: catsHeight / 2 + (y - sampleSize / 2) * fit,
-radius: Math.random() * 1.4 + 0.6,
+radius: Math.random() * 0.8 + 0.5,
 phase: Math.random() * Math.PI * 2,
 speed: Math.random() * 2 + 1
 });
