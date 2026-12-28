@@ -241,7 +241,6 @@ const catsImage = new Image();
 catsImage.src = "cats.png";
 
 let catsParticles = [];
-let catsOutline = [];
 let catsWidth = 0;
 let catsHeight = 0;
 
@@ -287,7 +286,6 @@ const pixels = sampleCtx.getImageData(
 ).data;
 
 catsParticles = [];
-catsOutline = [];
 
 const fit = Math.min(
 catsWidth / sampleSize,
@@ -299,30 +297,18 @@ for (let x = 0; x < sampleSize; x += 1) {
 const i = (y * sampleSize + x) * 4;
 const alpha = pixels[i + 3];
 
-if (alpha > 40) {
-const particle = {
+  if (alpha > 40) {
+catsParticles.push({
 x: catsWidth / 2 + (x - sampleSize / 2) * fit,
 y: catsHeight / 2 + (y - sampleSize / 2) * fit,
 radius: Math.random() * 0.8 + 0.5,
 phase: Math.random() * Math.PI * 2,
 speed: Math.random() * 2 + 1
-};
-
-catsParticles.push(particle);
-
-const left = pixels[(y * sampleSize + Math.max(0, x - 2)) * 4 + 3];
-const right = pixels[(y * sampleSize + Math.min(299, x + 2)) * 4 + 3];
-const top = pixels[(Math.max(0, y - 2) * sampleSize + x) * 4 + 3];
-const bottom = pixels[(Math.min(299, y + 2) * sampleSize + x) * 4 + 3];
-
-if (left <= 40 || right <= 40 || top <= 40 || bottom <= 40) {
-catsOutline.push(particle);
+});
 }
 }
 }
 }
-}
-  
   
 function animateCats() {
 requestAnimationFrame(animateCats);
@@ -330,19 +316,7 @@ requestAnimationFrame(animateCats);
 catsCtx.clearRect(0, 0, catsWidth, catsHeight);
 
 const time = Date.now() * 0.001;
-for (const p of catsOutline) {
-const glow = 0.8 + Math.sin(time * 2 + p.phase) * 0.2;
 
-catsCtx.beginPath();
-catsCtx.arc(p.x, p.y, 1.3, 0, Math.PI * 2);
-
-catsCtx.fillStyle = `rgba(255, 100, 190, ${glow})`;
-catsCtx.shadowColor = "#ff2d91";
-catsCtx.shadowBlur = 12;
-catsCtx.fill();
-}
-
-catsCtx.shadowBlur = 0;
 for (const p of catsParticles) {
 const glow = 0.55 + Math.sin(
 time * p.speed + p.phase
@@ -375,12 +349,7 @@ catsCtx.shadowBlur = 0;
 catsImage.onload = setupCats;
 
 catsImage.onerror = () => {
-alert("Картинка cats.png не загрузилась!");
-};
-
-catsImage.onload = () => {
-alert("Картинка загрузилась!");
-setupCats();
+   console.log("Не удалось загрузить cats.png");
 };
 
 window.addEventListener("resize", setupCats);
